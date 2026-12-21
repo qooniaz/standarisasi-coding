@@ -34,6 +34,24 @@ class ShoppingCart {
     this.items.splice(index, 1);
   }
 
+  decreaseItem(name, quantity = 1) {
+    const item = this.items.find((i) => i.name === name);
+
+    if (!item) {
+      throw new Error('Item not found');
+    }
+
+    if (quantity <= 0) {
+      throw new Error('Quantity must be greater than zero');
+    }
+
+    item.quantity -= quantity;
+
+    if (item.quantity <= 0) {
+      this.removeItem(name);
+    }
+  }
+
   calculateSubtotal() {
     return this.items.reduce(
       (sum, item) => sum + item.price * item.quantity,

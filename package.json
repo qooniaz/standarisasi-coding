@@ -11,10 +11,10 @@
     "prepare": "husky"
   },
   "lint-staged": {
-  "*.js": [
-    "eslint --fix",
-    "prettier --write"
-  ]
+    "*.js": [
+      "eslint --fix",
+      "prettier --write"
+    ]
   },
   "devDependencies": {
     "eslint": "^8.57.0",

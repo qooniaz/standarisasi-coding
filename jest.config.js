@@ -5,8 +5,8 @@ module.exports = {
   coverageReporters: ['text', 'lcov', 'clover'],
   coverageThreshold: {
     global: {
-      branches: 70,
-      functions: 70,
+      branches: 80,
+      functions: 80,
       lines: 80,
       statements: 80,
     },

@@ -69,6 +69,37 @@ describe('ShoppingCart', () => {
     });
   });
 
+  // Pengujian decreaseItem
+  describe('decreaseItem', () => {
+    test('should decrease item quantity correctly', () => {
+      cart.addItem({ name: 'Book', price: 50000, quantity: 3 });
+
+      cart.decreaseItem('Book', 1);
+
+      expect(cart.items[0].quantity).toBe(2);
+    });
+
+    test('should remove item when quantity reaches zero', () => {
+      cart.addItem({ name: 'Book', price: 50000, quantity: 1 });
+
+      cart.decreaseItem('Book', 1);
+
+      expect(cart.items).toHaveLength(0);
+    });
+
+    test('should throw error when item does not exist', () => {
+      expect(() => cart.decreaseItem('Ghost', 1)).toThrow('Item not found');
+    });
+
+    test('should throw error when quantity is invalid', () => {
+      cart.addItem({ name: 'Book', price: 50000, quantity: 3 });
+
+      expect(() => cart.decreaseItem('Book', 0)).toThrow(
+        'Quantity must be greater than zero'
+      );
+    });
+  });
+
   // Pengujian calculateSubtotal
   describe('calculateSubtotal', () => {
     test('should return zero when cart is empty', () => {
